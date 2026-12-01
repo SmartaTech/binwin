@@ -11,7 +11,7 @@
 
   // ---- CONFIG -------------------------------------------------------------
   // TODO: replace with "https://<admin-domain>/api/public-stats" once provided.
-  var STATS_URL = window.BINWIN_STATS_URL || "mock/public-stats.json";
+  var STATS_URL = window.BINWIN_STATS_URL || "https://www.binwin.earth/api/public-stats";
   var REFRESH_MS = 5 * 60 * 1000; // re-fetch every 5 min while tab is visible
   var TIMEOUT_MS = 8000;
   var LOCALE = "en-IN";
@@ -23,6 +23,7 @@
     wasteCollectedKg: 12480.5, dryKg: 7320.2, wetKg: 3150.8, eWasteKg: 410.0,
     otherKg: 1599.5, plasticRecoveredKg: 2140.6, co2SavedKg: 19968.8,
     treesEquivalent: 1387, pickupsCompleted: 2315,
+    communityParticipation: 715, wasteProcessedKg: 12000, wasteRecycledKg: 11500, processedUntil: "2026-10-28",
     updatedAt: "2026-10-29T09:40:00.000Z",
     wasteBreakdown: [
       { category: "dry", label: "Dry (unsorted)", kg: 3148.0, percent: 25.2 },
@@ -42,7 +43,8 @@
 
   var NUMERIC = [
     "wasteCollectedKg", "dryKg", "wetKg", "eWasteKg", "otherKg",
-    "plasticRecoveredKg", "co2SavedKg", "treesEquivalent", "pickupsCompleted"
+    "plasticRecoveredKg", "co2SavedKg", "treesEquivalent", "pickupsCompleted",
+    "communityParticipation", "wasteProcessedKg", "wasteRecycledKg"
   ];
   var reduceMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -64,6 +66,7 @@
       if (isFinite(v) && v >= 0) s[k] = v;
     });
     if (raw && typeof raw.updatedAt === "string") s.updatedAt = raw.updatedAt;
+    if (raw && /^\d{4}-\d{2}-\d{2}/.test(raw.processedUntil || "")) s.processedUntil = raw.processedUntil;
     if (raw && Array.isArray(raw.wasteBreakdown)) {
       s.wasteBreakdown = raw.wasteBreakdown.map(function (b) {
         return { category: String(b.category || ""), label: String(b.label || b.category || ""),
@@ -111,6 +114,13 @@
             });
             el.setAttribute("datetime", d.toISOString());
           }
+        }
+        return;
+      }
+      if (key === "processedUntil") {
+        if (s.processedUntil) {
+          var pd = new Date(s.processedUntil.slice(0, 10) + "T00:00:00Z");
+          if (!isNaN(pd)) el.textContent = pd.toLocaleDateString(LOCALE, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
         }
         return;
       }
