@@ -112,20 +112,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(() => { activeIdx = (activeIdx + 1) % nodes.length; setActive(activeIdx); }, 1800);
   }
 
-  // ---- partner form submit (demo) ----
-  const form = document.getElementById('partnerForm');
-  const toast = document.getElementById('toast');
-  const toastMsg = document.getElementById('toastMsg');
-  if (form && toast) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      toastMsg.textContent = 'Thanks! Your message has been received.';
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 3200);
-      form.reset();
-    });
-  }
-
 });
 
 // leaves falling

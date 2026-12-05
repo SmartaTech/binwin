@@ -51,6 +51,7 @@
   "description": "Circular Country (BinWin) provides waste collection, AI-powered recycling, EPR compliance and carbon credit services across Bangalore."
 }
 </script>
+   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 </head>
 <body>
 
@@ -100,45 +101,49 @@
       </div>
       <div class="section-head col-sm-12 col-md-7 col-lg-7 col-xl-7">
         <div class="partner-panel reveal">
-          <form id="partnerForm">
+          <form id="partnerForm" novalidate>
+            <!-- honeypot: real visitors never see/fill this; bots do -->
+            <div style="position:absolute;left:-9999px;" aria-hidden="true">
+              <label for="p-website-hp">Leave this empty</label>
+              <input id="p-website-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off">
+            </div>
             <div class="form-grid">
               <div class="field">
                 <label for="p-name">Organization Name</label>
-                <input id="p-name" type="text" required placeholder="Your Organization Name">
+                <input id="p-name" name="org_name" type="text" required placeholder="Your Organization Name">
               </div>
               <div class="field">
                 <label for="p-contact">Contact Person</label>
-                <input id="p-contact" type="text" required placeholder="Enter contact person name">
+                <input id="p-contact" name="contact_person" type="text" required placeholder="Enter contact person name">
               </div>
               <div class="field">
                 <label for="p-business">Organization Type</label>
-                <input id="p-business" type="text" placeholder="Company / organization">
+                <input id="p-business" name="org_type" type="text" placeholder="Company / organization">
               </div>
               <div class="field">
                 <label for="p-city">City</label>
-                <input id="p-city" type="text" required placeholder="Enter city">
+                <input id="p-city" name="city" type="text" required placeholder="Enter city">
               </div>
               <div class="field">
-                <label for="p-city">State</label>
-                <input id="p-city" type="text" required placeholder="Enter state">
+                <label for="p-state">State</label>
+                <input id="p-state" name="state" type="text" required placeholder="Enter state">
               </div>
               <div class="field">
                 <label for="p-email">Email</label>
-                <input id="p-email" type="email" required placeholder="you@company.com">
+                <input id="p-email" name="email" type="email" required placeholder="you@company.com">
               </div>
               <div class="field">
                 <label for="p-phone">Phone</label>
-                <input id="p-phone" type="tel" required placeholder="+91">
+                <input id="p-phone" name="phone" type="tel" required placeholder="+91">
               </div>
               <div class="field">
-                <label for="p-email">Upload Company Profile</label>
-                <input id="p-email" type="file" required placeholder="you@company.com">
+                <label for="p-link">Website / Company Profile Link</label>
+                <input id="p-link" name="profile_link" type="url" placeholder="https://">
               </div>
               <div class="field full">
                 <label for="p-message">Message</label>
-                <textarea id="p-message" rows="4" required placeholder="What would you like to partner on?"></textarea>
+                <textarea id="p-message" name="message" rows="4" required placeholder="What would you like to partner on?"></textarea>
               </div>
-              
             </div>
             <div class="form-submit">
               <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i>Submit</button>
@@ -153,6 +158,7 @@
 
 <!-- ============ FOOTER ============ -->
 <script src="assets/javascript/script.js"></script>
+<script src="assets/javascript/partner-form.js"></script>
 <script src="assets/javascript/bootstrap.js"></script>
 
 <div id="footer_html"></div>
