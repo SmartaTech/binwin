@@ -9,6 +9,7 @@
   var EMAILJS_PUBLIC_KEY  = "bRJ5gR3ozsy-Zfle6";   // Account > General > Public Key
   var EMAILJS_SERVICE_ID  = "service_g8ur1ou";   // Email Services > Service ID
   var EMAILJS_TEMPLATE_ID = "template_qkus6da";  // Email Templates > Template ID
+  var EMAILJS_REPLY_TEMPLATE_ID = "template_ry2jvb9"; // the auto-reply template
   var FALLBACK_EMAIL      = "smartatechindia@gmail.com"; // shown if sending fails
   var COOLDOWN_MS         = 60 * 1000;           // basic spam guard: 1 submit / minute
   // ------------------------------------------------------------------------
@@ -71,9 +72,15 @@
     setBusy(true);
     window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params)
       .then(function () {
+        // Auto-reply to the visitor. If this fails, the inquiry still counts as sent.
+        if (!EMAILJS_REPLY_TEMPLATE_ID || EMAILJS_REPLY_TEMPLATE_ID.indexOf("YOUR_") === 0) return;
+        return window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_REPLY_TEMPLATE_ID, params)
+          .catch(function (err) { console.warn("[binwin] auto-reply failed:", err); });
+      })
+      .then(function () {
         try { localStorage.setItem("bw_partner_last", String(Date.now())); } catch (_) {}
         form.reset();
-        notify("Thanks! Your request has been sent. We'll get back to you soon.", true);
+        notify("Thanks! Your request has been sent. Check your email for a confirmation.", true);
       })
       .catch(function (err) {
         console.error("[binwin] EmailJS error:", err);
