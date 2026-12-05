@@ -1,0 +1,24 @@
+EmailJS template (Email Templates > Create New Template)
+
+To Email:  partnerships@binwin.earth        <- the inbox that should RECEIVE inquiries
+Reply To:  {{email}}
+From Name: BinWin Website
+Subject:   New partnership request from {{org_name}}
+
+Content:
+
+New partnership request
+
+Organization: {{org_name}}
+Type:         {{org_type}}
+Contact:      {{contact_person}}
+Email:        {{email}}
+Phone:        {{phone}}
+City/State:   {{city}}, {{state}}
+Link:         {{profile_link}}
+
+Message:
+{{message}}
+
+Sent: {{submitted_at}}
+Page: {{page}}
