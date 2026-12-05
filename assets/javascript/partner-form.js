@@ -6,9 +6,9 @@
   "use strict";
 
   // ---- CONFIG: paste from your EmailJS dashboard -------------------------
-  var EMAILJS_PUBLIC_KEY  = "ukWtkIQOsyQOcR3Ed";   // Account > General > Public Key
-  var EMAILJS_SERVICE_ID  = "service_rm0ux4x";   // Email Services > Service ID
-  var EMAILJS_TEMPLATE_ID = "template_7oqf6up";  // Email Templates > Template ID
+  var EMAILJS_PUBLIC_KEY  = "bRJ5gR3ozsy-Zfle6";   // Account > General > Public Key
+  var EMAILJS_SERVICE_ID  = "service_g8ur1ou";   // Email Services > Service ID
+  var EMAILJS_TEMPLATE_ID = "template_qkus6da";  // Email Templates > Template ID
   var FALLBACK_EMAIL      = "smartatechindia@gmail.com"; // shown if sending fails
   var COOLDOWN_MS         = 60 * 1000;           // basic spam guard: 1 submit / minute
   // ------------------------------------------------------------------------
