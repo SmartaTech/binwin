@@ -68,7 +68,7 @@
     <div class="carousel-item active">
       <!-- <div class="falling-leaves"></div> -->
       <div class="video-div">
-        <video id="heroVideo" class="banner-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture>
+        <video class="banner-video" autoplay muted loop playsinline>
           <source src="assets/images/video/Waste_transforming_into_recycled…_1080p_202609032308.mp4" type="video/mp4"> 
         </video>
       </div>
@@ -270,17 +270,5 @@
 <script src="assets/javascript/bootstrap.js"></script>
 
 <div id="footer_html"></div>
-<script>
-  // Some mobile browsers need an explicit play() for muted autoplay.
-  (function () {
-    var v = document.getElementById("heroVideo");
-    if (!v) return;
-    v.muted = true;
-    var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
-    go();
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) go(); });
-    document.addEventListener("touchstart", go, { once: true, passive: true }); // Low Power Mode fallback
-  })();
-</script>
 </body>
 </html>
