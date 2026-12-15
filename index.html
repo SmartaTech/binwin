@@ -68,9 +68,8 @@
     <div class="carousel-item active">
       <!-- <div class="falling-leaves"></div> -->
       <div class="video-div">
-        <video id="heroVideo" class="banner-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture>
-          <source src="assets/images/video/hero.mp4" type="video/mp4">
-        </video>
+        <!-- no <source> here on purpose: the script below picks the right file for the screen -->
+        <video id="heroVideo" class="banner-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture></video>
       </div>
       <!-- <div class="carousel-caption text-aligns d-none d-md-block">
         <h1 id="heroTypingText" class="typing-text" data-text="Building India's Circular Economy,|One Resource at a Time."></h1>
@@ -269,15 +268,34 @@
 <script src="assets/javascript/impact-stats.js"></script>
 <script src="assets/javascript/bootstrap.js"></script>
 <script>
-  // Some mobile browsers need an explicit play() for muted autoplay.
+  // Picks the portrait video for upright screens and the landscape one for wide screens.
   (function () {
     var v = document.getElementById("heroVideo");
     if (!v) return;
-    v.muted = true;
-    var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
-    go();
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) go(); });
-    document.addEventListener("touchstart", go, { once: true, passive: true }); // Low Power Mode fallback
+    var PORTRAIT  = "assets/images/video/hero.mp4";
+    var LANDSCAPE = "assets/images/video/hero-landscape.mp4";
+    var mq = window.matchMedia("(min-aspect-ratio: 1/1)");
+    var current = "";
+
+    function play() {
+      v.muted = true;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    function choose() {
+      var wide = mq.matches, want = wide ? LANDSCAPE : PORTRAIT;
+      if (want === current) return;            // only swap when the orientation really changes
+      current = want;
+      v.classList.toggle("is-landscape", wide);
+      v.src = want;
+      v.load();
+      play();
+    }
+
+    choose();
+    if (mq.addEventListener) mq.addEventListener("change", choose); else mq.addListener(choose);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) play(); });
+    document.addEventListener("touchstart", play, { once: true, passive: true }); // Low Power Mode fallback
   })();
 </script>
 <div id="footer_html"></div>

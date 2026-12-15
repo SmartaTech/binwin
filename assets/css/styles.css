@@ -851,16 +851,14 @@ img.reyecle-imge {
   justify-content: center;
   padding: 0 28%;
 }
-/* ---- HOME HERO VIDEO (video only, responsive) ----
-   The video is PORTRAIT (1080x1920) and ends on the tote-bag reveal, so on wide screens
-   cropping it would cut off the story. Behaviour:
-   - the wrapper always fills the screen below the fixed header (svh = stable on mobile)
-   - portrait / square screens (phones, tablets upright): video fills edge to edge ("cover")
-   - landscape screens (laptop / desktop): the WHOLE video is shown, centred ("contain"),
-     on a sky-to-ground gradient that matches the video's own colours
-   - short landscape phones: "cover" again so it doesn't shrink to a thin strip
-   Prefer full-width cropping on desktop too? Delete the "contain" media query below.
-   Move the cropped area with --hero-focus (e.g. "50% 30%" = show more of the top). */
+/* ---- HOME HERO VIDEO (two files, responsive) ----
+   Two versions of the same video; a small script in index.html picks one:
+   - portrait / square screens (phones, tablets upright) -> hero.mp4 (9:16), fills edge to edge
+   - landscape screens (laptop, desktop, phones sideways) -> hero-landscape.mp4 (16:9,
+     portrait video in the middle with blurred sides baked in)
+   The wrapper always fills the screen below the fixed header (svh = stable on mobile).
+   On extra-wide windows (2:1 or wider) the landscape file is shown whole ("contain") so
+   nothing is cropped; the leftover bars use the gradient below. */
 :root { --hero-offset: 75px; }   /* height of the fixed header */
 .video-div {
   --hero-focus: 50% 45%;
@@ -881,8 +879,9 @@ img.reyecle-imge {
   object-position: var(--hero-focus);
   display: block;
 }
-@media (min-aspect-ratio: 1/1) and (min-height: 501px) {
-  .banner-video { object-fit: contain; object-position: 50% 50%; }
+.banner-video.is-landscape { object-position: 50% 50%; }
+@media (min-aspect-ratio: 2/1) {
+  .banner-video.is-landscape { object-fit: contain; }
 }
 .what-we-do-home {
   margin: auto;
